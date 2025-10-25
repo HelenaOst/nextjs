@@ -27,25 +27,25 @@ export const addCar = async (formData: FormData) => {
         const validatedData = carSchema.parse(rawData)
         console.log('Validated data:', validatedData);
 
-        // POST запит на API
-        const response = await fetch('http://owu.linkpc.net/carsAPI/v1/cars', {
-            method: 'POST',
-            //- кажемо серверу: "шлю JSON"
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            //перетворюємо об'єкт у JSON-текст
-            body: JSON.stringify(validatedData)
-        });
-
-        // Читаємо відповідь до перевірки статусу
-        const responseText = await response.text();
-        console.log('Response status:', response.status);
-
-        //Якщо сервер відповів помилкою (не 200 OK) → викидаємо помилку
-        if (!response.ok) {
-            throw new Error(`Failed to create car: ${response.status} - ${responseText}`);
-        }
+        // // POST запит на API
+        // const response = await fetch('http://owu.linkpc.net/carsAPI/v1/cars', {
+        //     method: 'POST',
+        //     //- кажемо серверу: "шлю JSON"
+        //     headers: {
+        //         'Content-Type': 'application/json',
+        //     },
+        //     //перетворюємо об'єкт у JSON-текст
+        //     body: JSON.stringify(validatedData)
+        // });
+        //
+        // // Читаємо відповідь до перевірки статусу
+        // const responseText = response.text();
+        // console.log('Response status:', response.status);
+        //
+        // //Якщо сервер відповів помилкою (не 200 OK) → викидаємо помилку
+        // if (!response.ok) {
+        //     throw new Error(`Failed to create car: ${response.status} - ${responseText}`);
+        // }
 
         // Оновлюємо кеш сторінки зі списком машин
         revalidatePath('/see');
