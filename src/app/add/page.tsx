@@ -1,5 +1,6 @@
 'use client'
 
+import './page.css'
 import { useForm } from "react-hook-form";
 import { ICarCreate } from "@/models/ICar";
 import { joiResolver } from "@hookform/resolvers/joi";
@@ -23,32 +24,33 @@ const FormPage = () => {
     const createCar = async (data: ICarCreate) => {
         try {
             await addCar(data);
-            reset(); // очистити форму після успішного сабміту
-            router.push("/see"); // редірект
+            reset();
+            router.push("/see");
         } catch (error) {
             console.error("Помилка при створенні авто:", error);
         }
     };
 
     return (
-        <div style={{ padding: 20 }}>
-            <h2>Додати авто</h2>
-            <form onSubmit={handleSubmit(createCar)} className="flex flex-col gap-4">
+        <div className="form-container">
+            <h2>Add car</h2>
+            <form onSubmit={handleSubmit(createCar)}>
                 <label>
-                    <input type="text" placeholder="brand" {...register("brand")} />
-                    <div style={{ color: "red" }}>{errors.brand?.message}</div>
+                    Brand
+                    <input type="text" {...register("brand")} />
+                    <div className="error-text">{errors.brand?.message}</div>
                 </label>
                 <label>
-                    <input type="number" placeholder="year" {...register("year")} />
-                    <div style={{ color: "red" }}>{errors.year?.message}</div>
+                    Year
+                    <input type="number" {...register("year")} />
+                    <div className="error-text">{errors.year?.message}</div>
                 </label>
                 <label>
-                    <input type="number" placeholder="price" {...register("price")} />
-                    <div style={{ color: "red" }}>{errors.price?.message}</div>
+                    Price
+                    <input type="number" {...register("price")} />
+                    <div className="error-text">{errors.price?.message}</div>
                 </label>
-                <button type="submit" disabled={!isValid}>
-                    POST
-                </button>
+                <button type="submit" disabled={!isValid}>ADD</button>
             </form>
         </div>
     );
