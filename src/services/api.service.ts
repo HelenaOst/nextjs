@@ -1,4 +1,4 @@
-import {ICar} from "@/models/ICar";
+import {ICar, ICarCreate} from "@/models/ICar";
 
 
 export const getAllCars = async (): Promise<ICar[]> => {
@@ -7,11 +7,10 @@ export const getAllCars = async (): Promise<ICar[]> => {
 }
 
 
-export const addCar = async (car: ICar): Promise<ICar> => {
+export const addCar = async (car: ICarCreate): Promise<ICarCreate> => {
     // POST запит на API
     const response = await fetch('http://owu.linkpc.net/carsAPI/v1/cars', {
         method: 'POST',
-        //- кажемо серверу: "шлю JSON"
         headers: {
             'Content-Type': 'application/json',
         },
@@ -22,7 +21,7 @@ export const addCar = async (car: ICar): Promise<ICar> => {
     if (!response.ok) {
         throw new Error(`Failed to add car: ${response.status}`);
     }
-    // Повертаємо створене авто (API зазвичай повертає створений об'єкт)
+    // Повертаємо створене авто
     return response.json();
 }
 

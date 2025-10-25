@@ -2,7 +2,7 @@ import React from "react";
 import {Metadata, NextPage} from "next";
 
 export const metadata: Metadata = {
-    title: "Layout metadata",
+    title: "Add car",
 }
 
 type Props = {children: React.ReactNode};
